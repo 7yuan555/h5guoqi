@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#6d0509">
+  <meta name="description" content="上传头像，选择国庆头像框，一键生成高清头像并保存到本地。">
+  <title>迎国庆 · 换新颜｜国庆头像生成器</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- 页面背景：红金氛围、云纹、金色微光 -->
+  <div class="site-bg" aria-hidden="true">
+    <div class="site-bg__glow site-bg__glow--a"></div>
+    <div class="site-bg__glow site-bg__glow--b"></div>
+    <div class="site-bg__glow site-bg__glow--c"></div>
+    <div class="site-bg__pattern"></div>
+    <div class="site-bg__rings"></div>
+    <div class="sparkles" id="sparkles"></div>
+    <div class="site-bg__vignette"></div>
+  </div>
+
+  <!-- SVG 图形库 -->
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <symbol id="icon-star" viewBox="0 0 24 24">
+      <path d="M12 2.6l2.72 5.9 6.45.72-4.78 4.4 1.28 6.36L12 16.78 6.33 19.98l1.28-6.36-4.78-4.4 6.45-.72L12 2.6z" fill="currentColor"/>
+    </symbol>
+    <symbol id="icon-spark" viewBox="0 0 24 24">
+      <path d="M12 1.8c.65 5.3 3.55 8.2 8.85 8.85-5.3.65-8.2 3.55-8.85 8.85-.65-5.3-3.55-8.2-8.85-8.85 5.3-.65 8.2-3.55 8.85-8.85z" fill="currentColor"/>
+    </symbol>
+    <symbol id="icon-laurel" viewBox="0 0 64 220">
+      <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+        <path d="M40 213c-17-34-19-70-4-101 14-29 16-61 8-94"/>
+        <path d="M34 192c-8-4-14-11-16-20M30 161c-8-5-13-13-13-22M34 130c-7-6-10-15-8-24M40 100c-5-7-6-16-2-24M44 71c-3-7-1-15 4-21M42 43c0-7 4-13 10-16"/>
+      </g>
+      <g fill="currentColor" opacity=".95">
+        <ellipse cx="23" cy="188" rx="11" ry="4.2" transform="rotate(-38 23 188)"/>
+        <ellipse cx="45" cy="178" rx="10" ry="4" transform="rotate(42 45 178)"/>
+        <ellipse cx="18" cy="156" rx="11" ry="4.2" transform="rotate(-46 18 156)"/>
+        <ellipse cx="40" cy="145" rx="10" ry="4" transform="rotate(35 40 145)"/>
+        <ellipse cx="19" cy="122" rx="11" ry="4.2" transform="rotate(-55 19 122)"/>
+        <ellipse cx="44" cy="116" rx="10" ry="4" transform="rotate(33 44 116)"/>
+        <ellipse cx="28" cy="92" rx="11" ry="4.2" transform="rotate(-66 28 92)"/>
+        <ellipse cx="49" cy="84" rx="9.5" ry="4" transform="rotate(28 49 84)"/>
+        <ellipse cx="39" cy="60" rx="10" ry="4.2" transform="rotate(-74 39 60)"/>
+        <ellipse cx="55" cy="51" rx="9" ry="3.8" transform="rotate(23 55 51)"/>
+        <ellipse cx="48" cy="31" rx="9" ry="4" transform="rotate(-62 48 31)"/>
+      </g>
+    </symbol>
+    <symbol id="icon-chevron-left" viewBox="0 0 24 24">
+      <path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-chevron-right" viewBox="0 0 24 24">
+      <path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-camera" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 8.2h3.1L8.6 6h6.8l1.5 2.2H20a1 1 0 0 1 1 1v8.6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.2a1 1 0 0 1 1-1Z"/>
+        <circle cx="12" cy="13.4" r="3.4"/>
+      </g>
+    </symbol>
+    <symbol id="icon-upload" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 16V4.5M8 8.5 12 4.5l4 4"/>
+        <path d="M4.5 15.5v3a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-3"/>
+      </g>
+    </symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 4v11.5M8 12l4 4 4-4"/>
+        <path d="M4.5 19.5h15"/>
+      </g>
+    </symbol>
+    <symbol id="icon-shield" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2.8 5 5.7v5.7c0 4.2 2.8 7.6 7 9.2 4.2-1.6 7-5 7-9.2V5.7l-7-2.9Z"/>
+        <path d="m9 11.8 2 2 4.2-4.3"/>
+      </g>
+    </symbol>
+    <symbol id="icon-move" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3v18M3 12h18M12 3 9.5 5.5M12 3l2.5 2.5M12 21l-2.5-2.5M12 21l2.5-2.5M3 12l2.5-2.5M3 12l2.5 2.5M21 12l-2.5-2.5M21 12l-2.5 2.5"/>
+      </g>
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24">
+      <path d="m6.5 6.5 11 11m0-11-11 11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-tap" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9.5 10.5V5.8a1.6 1.6 0 0 1 3.2 0v4.4m0-1.3a1.6 1.6 0 0 1 3.2 0v2.3m0-.7a1.5 1.5 0 0 1 3 0v4.1c0 3.1-2.2 5.4-5.3 5.4h-1.2c-1.3 0-2.5-.6-3.3-1.7L6 14.7a1.6 1.6 0 0 1 2.6-1.8l.9 1.1"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <div class="page">
+    <main class="shell">
+
+      <header class="hero">
+        <p class="hero__kicker reveal" style="--d: .04s">
+          <span class="hero__kicker-line" aria-hidden="true"></span>
+          <span>盛世华诞</span>
+          <svg class="hero__kicker-star" aria-hidden="true"><use href="#icon-spark"></use></svg>
+          <span>举国同庆</span>
+          <span class="hero__kicker-line" aria-hidden="true"></span>
+        </p>
+
+        <div class="hero__title-wrap">
+          <svg class="laurel laurel--left" aria-hidden="true"><use href="#icon-laurel"></use></svg>
+          <h1 class="hero__title" aria-label="迎国庆，换新颜">
+            <span class="hero__line hero__line--top">迎国庆</span>
+            <span class="hero__line hero__line--bottom">换新颜</span>
+          </h1>
+          <svg class="laurel laurel--right" aria-hidden="true"><use href="#icon-laurel"></use></svg>
+        </div>
+
+        <p class="hero__sub reveal" style="--d: .22s">为你的头像，添一抹中国红</p>
+
+        <div class="hero__rule reveal" style="--d: .3s" aria-hidden="true">
+          <span class="hero__rule-line"></span>
+          <svg class="hero__rule-star"><use href="#icon-spark"></use></svg>
+          <span class="hero__rule-line"></span>
+        </div>
+      </header>
+
+      <section class="composer" aria-label="国庆头像制作区">
+
+        <div class="stage reveal" style="--d: .36s">
+          <button class="nav-btn" id="prevBtn" type="button" aria-label="上一个头像框">
+            <svg class="icon" aria-hidden="true"><use href="#icon-chevron-left"></use></svg>
+          </button>
+
+          <div class="preview" id="preview">
+            <div class="preview__inner" id="placeholder" aria-hidden="true">
+              <span class="placeholder__ring">
+                <svg class="icon placeholder__icon"><use href="#icon-camera"></use></svg>
+              </span>
+              <p class="placeholder__title">点击上传头像</p>
+              <p class="placeholder__hint">JPG / PNG</p>
+            </div>
+
+            <canvas id="previewCanvas" width="720" height="720" tabindex="0"
+                    role="img" aria-label="头像预览，当前使用星耀中华头像框"></canvas>
+            <span class="preview__flash" aria-hidden="true"></span>
+          </div>
+
+          <button class="nav-btn" id="nextBtn" type="button" aria-label="下一个头像框">
+            <svg class="icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg>
+          </button>
+        </div>
+
+        <div class="frame-meta reveal" style="--d: .42s">
+          <div class="frame-meta__text">
+            <h2 class="frame-meta__name">
+              <svg class="icon frame-meta__star" aria-hidden="true"><use href="#icon-spark"></use></svg>
+              <span id="frameName">星耀中华</span>
+            </h2>
+            <p class="frame-meta__desc" id="frameDesc">五星徽章 · 赤金相映</p>
+          </div>
+          <p class="frame-meta__count" aria-label="第 1 款，共 4 款">
+            <strong id="frameIndex">01</strong><span>/ 04</span>
+          </p>
+        </div>
+
+        <div class="thumbs reveal" id="thumbs" role="group" aria-label="选择头像框" style="--d: .46s">
+          <button class="thumb is-active" type="button" data-index="0" aria-pressed="true"
+                  aria-label="使用星耀中华头像框" title="星耀中华">
+            <img src="assets/frames/thumb-1.png" width="160" height="160" alt="" draggable="false">
+          </button>
+          <button class="thumb" type="button" data-index="1" aria-pressed="false"
+                  aria-label="使用盛世华诞头像框" title="盛世华诞">
+            <img src="assets/frames/thumb-2.png" width="160" height="160" alt="" draggable="false">
+          </button>
+          <button class="thumb" type="button" data-index="2" aria-pressed="false"
+                  aria-label="使用红旗礼赞头像框" title="红旗礼赞">
+            <img src="assets/frames/thumb-3.png" width="160" height="160" alt="" draggable="false">
+          </button>
+          <button class="thumb" type="button" data-index="3" aria-pressed="false"
+                  aria-label="使用锦绣七十头像框" title="锦绣七十">
+            <img src="assets/frames/thumb-4.png" width="160" height="160" alt="" draggable="false">
+          </button>
+        </div>
+
+        <p class="adjust-tip reveal" id="adjustTip" style="--d: .5s">点击下方缩略图，可切换头像框</p>
+
+        <div class="actions reveal" style="--d: .54s">
+          <input type="file" id="fileInput" accept="image/*" hidden>
+          <button class="btn btn--primary" id="uploadBtn" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#icon-upload"></use></svg>
+            <span id="uploadLabel">上传头像</span>
+          </button>
+          <button class="btn btn--ghost" id="saveBtn" type="button" disabled>
+            <svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg>
+            <span>保存头像</span>
+          </button>
+        </div>
+
+        <p class="privacy reveal" style="--d: .58s">
+          <svg class="icon" aria-hidden="true"><use href="#icon-shield"></use></svg>
+          图片仅在本机处理，不会上传服务器
+        </p>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- 保存弹窗 -->
+  <div class="modal" id="saveModal" aria-hidden="true">
+    <div class="modal__backdrop" data-close="true"></div>
+    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal__close" type="button" data-close="true" aria-label="关闭弹窗">
+        <svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>
+      </button>
+
+      <p class="modal__eyebrow">GENERATED · 生成成功</p>
+      <h2 class="modal__title" id="modalTitle">你的国庆头像，已就绪</h2>
+
+      <div class="modal__image-wrap">
+        <img id="exportImage" alt="生成的国庆头像" draggable="false">
+      </div>
+
+      <p class="modal__size">高清 1080 × 1080 · PNG</p>
+      <p class="modal__tip">
+        <svg class="icon" aria-hidden="true"><use href="#icon-tap"></use></svg>
+        手机端长按头像图片，可直接保存到相册
+      </p>
+
+      <div class="modal__actions">
+        <button class="btn btn--primary" id="downloadBtn" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg>
+          <span>下载到本地</span>
+        </button>
+        <button class="btn btn--ghost" type="button" data-close="true">返回修改</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <p class="sr-only" id="liveRegion" aria-live="polite"></p>
+
+  <script src="assets/frames-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
